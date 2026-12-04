@@ -45,7 +45,7 @@ uneye: ${VENV}
 
 printexport:
 		echo 'use this command before starting python/spyder'
-		echo 'export LD_LIBRARY_PATH=${CURDIR}/${ffmpegbuild}/lib/:${CURDIR}/${glfwbuild}/lib/:${CURRDIR}/${ceresbuild}/lib:$$LD_LIBRARY_PATH'
+		echo 'export LD_LIBRARY_PATH=${CURDIR}/${ffmpegbuild}/lib/:${CURDIR}/${glfwbuild}/lib/:${CURDIR}/${ceresbuild}/lib:$$LD_LIBRARY_PATH'
 
 glfwsrc = ${installfolder}/build/src_glfw
 glfwbuild = ${installfolder}/build/build_glfw
