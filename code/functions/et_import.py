@@ -93,8 +93,9 @@ def import_pl(subject='', datapath='/net/store/nbp/projects/etcomp/', recalib=Tr
     if pupildetect:
         # has to be imported first
         import av
-        import ctypes
-        ctypes.cdll.LoadLibrary('/net/store/nbp/users/behinger/projects/etcomp/local/build/build_ceres_working/lib/libceres.so.2')
+        from functions.nbp_ceres import load_ceres
+
+        load_ceres()
 
     
     if surfaceMap:

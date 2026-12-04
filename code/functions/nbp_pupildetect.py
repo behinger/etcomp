@@ -15,8 +15,9 @@ from functions.pl_recalib import pl_recalibV2
 import logging
 import av,os
 
-import ctypes
-ctypes.cdll.LoadLibrary('/net/store/nbp/users/behinger/projects/etcomp/local/build/build_ceres_working/lib/libceres.so.2')
+from functions.nbp_ceres import load_ceres
+
+load_ceres()
 
 
 # Pretty serious workaround. Ignores errors in imports :S
