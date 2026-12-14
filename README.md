@@ -72,12 +72,11 @@ xorg-dev libglu1-mesa-dev <-- needed for libglew
 (In principle you can also try to compile glew, but I could not manage properly.)
 
 ### Add Paths
-After installation run 
-``` make export-paths```
+For pupil re-detection, `make ceres` builds Ceres 2 under `local/build/build_ceres`. The Python pipeline finds that library relative to the checkout. For a separate installation of Ceres 2, add its library directory to `LD_LIBRARY_PATH`.
 
-and everytime before running Spyder or Python, you need to run these to add some dependencies for Python to use.
+After installation, run `make printexport`. Run the printed command before starting Spyder or Python.
 
-You can put these in your `~./bashrc` so that everytime you run a terminal, you will also have the paths automatically (highly recommend)
+You can put the command in `~/.bashrc` to set these paths when you start a terminal.
 
 ### EDFread
 
