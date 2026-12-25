@@ -130,7 +130,8 @@ def make_fixations(etsamples, etevents,et):
     for ix,row in fixationevents.iterrows():
         # take the mean gx/gy position over all samples that belong to that fixation
         # removed bad samples explicitly
-        ix_fix = (etsamples.smpl_time >= row.start_time) & (etsamples.smpl_time <= row.end_time) & (etsamples.zero_pa==False)  & (etsamples.neg_time==False)
+        # end_time is the first sample after the event
+        ix_fix = (etsamples.smpl_time >= row.start_time) & (etsamples.smpl_time < row.end_time) & (etsamples.zero_pa==False)  & (etsamples.neg_time==False)
         fixationevents.loc[ix, 'mean_gx'] =  winmean(etsamples.loc[ix_fix, 'gx'])    
         fixationevents.loc[ix, 'mean_gy'] =  winmean(etsamples.loc[ix_fix, 'gy'])
 
