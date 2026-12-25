@@ -133,7 +133,8 @@ def sampletype_to_event(etsamples,eventtype):
     for ix,row in events.iterrows():
         # take the mean gx/gy position over all samples that belong to that fixation
         # removed bad samples explicitly
-        ix_samples = etsamples.index[(etsamples.smpl_time >= row.start_time) & (etsamples.smpl_time <= row.end_time)]
+        # end_time is the first sample after the event
+        ix_samples = etsamples.index[(etsamples.smpl_time >= row.start_time) & (etsamples.smpl_time < row.end_time)]
         events.loc[ix, 'mean_gx'] =  winmean(etsamples.loc[ix_samples, 'gx'])    
         events.loc[ix, 'mean_gy'] =  winmean(etsamples.loc[ix_samples, 'gy'])
                 
